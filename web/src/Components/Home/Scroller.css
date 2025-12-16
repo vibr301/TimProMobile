@@ -1,0 +1,61 @@
+.scroller {
+    width: 100%; /* Prend toute la largeur de l'écran */
+    overflow: hidden;
+    position: relative;
+}
+
+.scroller__inner {
+    display: flex;
+    width: calc(200%); /* Deux fois la largeur pour un effet continu */
+    animation: scroll 70s linear infinite;
+}
+
+.scroller__inner img {
+    flex: 0 0 auto; /* Empêche la flexibilité pour garder une taille constante */
+    width: 12%; /* Ajuste les images à 10% de la largeur de l'écran */
+    height: auto;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.scroller[data-animated="true"] {
+    overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, white 20%, white 80%,transparent);
+    mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+}
+
+.scroller[data-animated="true"] .scroller__inner {
+    width: max-content;
+    flex-wrap: nowrap;
+    animation: scroll var(--_animation-duration, 80s)
+    var(--_animation-direction, forwards) linear infinite;
+}
+
+.scroller[data-direction="right"] {
+    --_animation-direction: reverse;
+}
+
+.scroller[data-direction="left"] {
+    --_animation-direction: forwards;
+}
+
+.scroller[data-speed="slow"] .scroller__inner {
+    animation-duration: 40s;
+}
+
+.scroller[data-speed="fast"] .scroller__inner {
+    animation-duration: 10s;
+}
+
+
+/* for testing purposed to ensure the animation lined up correctly */
+.test {
+    background: red !important;
+}

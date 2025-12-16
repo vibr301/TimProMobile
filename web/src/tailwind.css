@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Définition des animations personnalisées */
+@keyframes fadeInBottom {
+    0% {
+        transform: translateY(100vw);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    0% {
+        opacity: 0; /* Commence complètement transparent */
+        transform: translateX(100vw); /* Départ à l'extérieur du bord droit de l'écran */
+    }
+    100% {
+        opacity: 1; /* Devient complètement opaque */
+        transform: translateX(0); /* L'élément arrive à sa position finale */
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100vw); /* Décalage vers la gauche */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes zoomInStart {
+    0% {
+        transform: scale(0.1);
+        opacity: 1; /* Déjà visible après fadeIn */
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Utilisation de Tailwind pour les animations */
+@layer utilities {
+    .fade-in-bottom {
+        animation: fadeInBottom 1.5s ease-out forwards;
+    }
+
+    .fade-in-right {
+        animation: fadeInRight 1.5s ease-out forwards;
+    }
+
+    .fade-in-left {
+        animation: fadeInLeft 1.5s ease-out forwards;
+    }
+
+    .zoom-in-start {
+        animation: zoomInStart 1.5s ease-out forwards;
+        animation-delay: 1.5s; /* Délai pour que le fade-in se joue avant */
+        opacity: 0; /* Évite un affichage instantané avant le zoom */
+        transition: transform 1.5s ease-out, opacity 1.5s ease-out; /* Transition fluide */
+    }
+}
+
+

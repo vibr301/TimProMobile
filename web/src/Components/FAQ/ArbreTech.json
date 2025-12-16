@@ -1,0 +1,109 @@
+{
+  "root": {
+    "id": "root",
+    "question": "Que souhaitez-vous faire ?",
+    "choices": [
+      {
+        "label": "Poser une question",
+        "next": "q1"
+      },
+      {
+        "label": "Consulter les FAQ",
+        "next": "r3"
+      },
+      {
+        "label": "Contacter le support",
+        "next": "r4"
+      }
+    ]
+  },
+  "q1": {
+    "id": "q1",
+    "question": "Quel est le sujet ?",
+    "choices": [
+      {
+        "label": "Technique",
+        "next": "q2"
+      },
+      {
+        "label": "Facturation",
+        "next": "q3"
+      },
+      {
+        "label": "Autre",
+        "next": "r3"
+      }
+    ]
+  },
+  "q2": {
+    "id": "q2",
+    "question": "Quel type de problème technique rencontrez-vous ?",
+    "choices": [
+      {
+        "label": "Connexion",
+        "next": "r5"
+      },
+      {
+        "label": "Erreur système",
+        "next": "r6"
+      }
+    ]
+  },
+  "q3": {
+    "id": "q3",
+    "question": "Quel type de problème de facturation rencontrez-vous ?",
+    "choices": [
+      {
+        "label": "Erreur de montant",
+        "next": "r7"
+      },
+      {
+        "label": "Problème de paiement",
+        "next": "r8"
+      }
+    ]
+  },
+  "r1": {
+    "id": "r1",
+    "response": "Contactez le support technique via ce formulaire.",
+    "type": "text"
+  },
+  "r2": {
+    "id": "r2",
+    "response": "https://votre-site.com/facturation",
+    "type": "url"
+  },
+  "r3": {
+    "id": "r3",
+    "response": [
+      "http://localhost:3000/FAQ-Company",
+      "http://localhost:3000/FAQ-Tech"
+    ],
+    "type": "url"
+  },
+  "r4": {
+    "id": "r4",
+    "response": "https://www.tenexa.com/contact/.",
+    "type": "url"
+  },
+  "r5": {
+    "id": "r5",
+    "response": "Veuillez vérifier votre connexion Internet et réessayer.",
+    "type": "text"
+  },
+  "r6": {
+    "id": "r6",
+    "response": "Une erreur système a été détectée. Veuillez redémarrer l'application.",
+    "type": "text"
+  },
+  "r7": {
+    "id": "r7",
+    "response": "Pour une erreur de montant, contactez notre service facturation à facturation@votre-site.com.",
+    "type": "text"
+  },
+  "r8": {
+    "id": "r8",
+    "response": "Pour un problème de paiement, veuillez vérifier vos informations bancaires ou contacter votre banque.",
+    "type": "text"
+  }
+}

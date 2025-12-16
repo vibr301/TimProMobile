@@ -1,0 +1,32 @@
+[
+    
+    "Ada", "Apex", "APL", "Assembly", "Bash", "C", "C#", "C++", "Clojure", "Cobol", "Crystal", "Dart", "Delphi", "Elixir", "Erlang", "F#", "Flow", "Fortran", "GDScript", "Go", "Groovy", "Haskell", "HTML", "CSS", "Java", "JavaScript", "Julia", "Kotlin", "Lisp", "Lua", "MATLAB", "Nim", "Objective-C", "OCaml", "Perl", "PHP", "PowerShell", "Prolog", "Python", "R", "Raku", "Ruby", "Rust", "SAS", "Scala", "Solidity", "SQL", "Swift", "TypeScript", "VBA", "Visual Basic", "Zig",
+  
+    "TensorFlow", "Keras", "PyTorch", "Scikit-Learn", "XGBoost", "LightGBM", "CatBoost", "Matplotlib", "Seaborn", "Plotly", "Hugging Face Transformers", "NumPy", "Pandas", "spaCy", "OpenCV", "Gensim", "NLTK", "fastai", "Tidyverse", "Scipy", "Statsmodels", "Plotly", "Chainer", "Dask", "CuPy", "Django REST Framework", "Streamlit", "Ray", "MLflow", "Optuna", "Hyperopt", "Haystack", "OpenAI Gym",
+    
+    "Amazon Web Services", "Microsoft Azure", "Google Cloud", "IBM Cloud", "Heroku", "DigitalOcean", "Scaleway", "Vercel", "VMware", "Netlify", "OpenShift", "OpenStack", "Oracle Cloud", "OVH", "Fly.io", "Render", "Linode", "Firebase", "Kubernetes", "Docker", "Terraform", "Ansible", "Chef", "Pulumi", "Jenkins", "GitLab CI", "GitHub Actions", "CircleCI", "Travis CI", "Helm", "Nginx", "Apache", "HAProxy",
+    
+    "Angular", "React", "Vue.js", "Next.js", "Nuxt.js", "Svelte", "Django", "Flask", "Express", "Node.js", "Ruby on Rails", "Laravel", "Spring Boot", "ASP.NET", "ASP.NET Core", "Blazor", "CodeIgniter", "Phoenix", "FastAPI", "Fastify", "Gatsby", "jQuery", "Lit", "NestJS", "Play Framework", "Remix", "Solid.js", "Symfony", "WordPress", "Bootstrap", "Tailwind CSS",
+  
+    "BigQuery", "Cassandra", "ClickHouse", "Cloud Firestore", "CockroachDB", "Cosmos DB", "CouchDB", "Couchbase", "DynamoDB", "Elasticsearch", "Firebase Realtime Database", "MongoDB", "MariaDB", "MySQL", "PostgreSQL", "Oracle", "SQLite", "TiDB", "Redis", "Supabase", "Snowflake", "RavenDB", "Neo4j", "IBM DB2", "Firebird", "H2", "Microsoft SQL Server", "Microsoft Access",
+    
+    "TCP/IP", "UDP", "DNS", "HTTP", "HTTPS", "FTP", "SFTP", "SSH", "TLS", "SSL", "BGP", "IPSec", "VPN", "Wi-Fi", "Wi-Fi 6", "5G Networking", "VLAN", "OSPF", "MPLS", "CIDR", "Subnetting", "Load Balancing", "Network Security", "SNMP", "NetFlow", "Packet Analysis", "Wireshark", "Nmap", "Traceroute", "Ping", "Wi-Fi 6", "SD-WAN", "Cloud Networking", "IPv6", "Docker Networking", "Kubernetes Networking",
+     
+    "Git", "GitHub", "GitLab", "Bitbucket", "Perforce", "Helix Core", "Git Flow", "Git Submodules", "Git LFS", "GitHub Actions", "Perforce Streams", "P4V", "P4Merge", "Git-P4",
+   
+    "Kali Linux", "Wireshark", "Metasploit", "Penetration testing", "Burp Suite", "Nmap", "OWASP", "Splunk", "ELK Stack", "Graylog", "Nessus", "Qualys", "Firewalls", "pfSense", "Threat Hunting", "SIEM", "MFA", "SSO", "Zero Trust Architecture",
+
+    "Hugging Face Transformers", "TensorFlow Serving", "TorchServe", "spaCy", "Django REST Framework", "Streamlit", "FastAPI", "JupyterLab", "IPython", "PyTorch Lightning", "Optuna", "Ray",
+  
+    "Visual Studio", "VS Code", "IntelliJ IDEA", "Eclipse", "PyCharm", "WebStorm", "Android Studio", "Xcode", "Sublime Text", "Vim", "Emacs", "Neovim", "Code::Blocks", "CLion", "PhpStorm", "DataGrip", "RStudio", "Jupyter Notebook", "Rider", "Qt Creator", "Notepad++",
+  
+    "AIX", "Android", "Arch Linux", "BSD", "ChromeOS", "Cygwin", "Debian", "Fedora", "Haiku", "iOS", "iPadOS", "macOS", "Linux", "Red Hat", "Solaris", "Ubuntu", "Windows", "WSL", "Unix", "Kali Linux",
+  
+    "AWS CodeWhisperer", "GitHub Copilot", "Tabnine", "Snyk Code", "Whispr AI", "Bing AI", "Google Bard", "ChatGPT", "Metaphor", "Neeva AI", "Perplexity AI", "Phind", "WolframAlpha", "You.com",
+  
+    "HTML", "CSS", "JavaScript", "TypeScript", "Bootstrap", "Tailwind CSS", "Sass", "jQuery", "React Native", "Electron", "Gatsby", "Webpack", "Parcel", "Vite", "ESLint", "Prettier",
+  
+    "Tableau", "Power BI", "Looker", "QlikView", "Matplotlib", "Plotly", "Pandas", "NumPy", "Scikit-Learn", "Jupyter Notebook", "R", "Excel", "Google Analytics", "Google Data Studio", "Apache Spark", "Dask", "Apache Flink",
+  
+    "Apache Kafka", "RabbitMQ", "Kafka Streams", "Flask", "FastAPI", "Celery", "Socket.io", "GraphQL", "gRPC", "RESTful APIs", "WebSockets", "Thrift", "Capacitor", "Cordova", "Electron", "Flutter", "Micronaut", "Ionic", "JAX", "Ray", "MLflow", "Optuna", "Chainer", "Kubernetes", "OpenShift"
+  ]

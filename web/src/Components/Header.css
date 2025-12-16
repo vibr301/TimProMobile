@@ -1,0 +1,39 @@
+header {
+    border-radius: 30px;
+    min-height: 60px;
+    margin-bottom: 20px;
+}
+
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    color: #333;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    width: 75vw;
+    padding: 1rem;
+    z-index: 10;
+    display: none;
+}
+
+.dropdown-container:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    padding: 0.5rem 0;
+}
+
+.dropdown-menu a:hover {
+    color: #007bff;
+}

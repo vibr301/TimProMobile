@@ -1,0 +1,20 @@
+
+node_modules/
+.expo/
+dist/
+web-build/
+.jks
+*.keystore
+*.apk
+*.aab
+.env
+.DS_Store
+package-lock.json
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# VS Code
+.vscode/

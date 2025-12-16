@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tim Pro - Admin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Login */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-box h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #667eea;
+      font-size: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #5568d3;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: none;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    .header {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+      color: #1f2937;
+      font-size: 28px;
+    }
+
+    .header-info {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .logout-btn {
+      padding: 10px 20px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #dc2626;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .stat-card h3 {
+      color: #6b7280;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stat-card .value {
+      font-size: 36px;
+      font-weight: bold;
+      color: #1f2937;
+    }
+
+    .stat-card .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: white;
+      padding: 10px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .tab {
+      padding: 12px 24px;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #6b7280;
+      transition: all 0.3s;
+    }
+
+    .tab.active {
+      background: #667eea;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .data-table {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .table-header {
+      padding: 20px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .table-header h2 {
+      color: #1f2937;
+      font-size: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: #f9fafb;
+    }
+
+    th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      color: #374151;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 15px;
+      border-top: 1px solid #e5e7eb;
+      color: #4b5563;
+    }
+
+    tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-client {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-entreprise {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-admin {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-accepted {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .delete-btn {
+      padding: 6px 12px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #9ca3af;
+    }
+
+    .empty-state .icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page de connexion -->
+  <div id="loginPage" class="login-container">
+    <div class="login-box">
+      <h1>🔐 Admin</h1>
+      <div id="loginError" class="error" style="display: none;"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="admin@timpro.com" required>
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn">Se connecter</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboardPage" class="dashboard container">
+    <div class="header">
+      <h1>📊 Tim Pro - Panneau Admin</h1>
+      <div class="header-info">
+        <span id="adminName" style="font-weight: 600; color: #667eea;"></span>
+        <button class="logout-btn" onclick="logout()">Déconnexion</button>
+      </div>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="icon">👥</div>
+        <h3>Utilisateurs</h3>
+        <div class="value" id="statUsers">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">💼</div>
+        <h3>Clients</h3>
+        <div class="value" id="statClients">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">🏢</div>
+        <h3>Entreprises</h3>
+        <div class="value" id="statEntreprises">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">📝</div>
+        <h3>Profils</h3>
+        <div class="value" id="statProfiles">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">❤️</div>
+        <h3>Matches</h3>
+        <div class="value" id="statMatches">-</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('users')">Utilisateurs</button>
+      <button class="tab" onclick="switchTab('profiles')">Profils</button>
+      <button class="tab" onclick="switchTab('matches')">Matches</button>
+    </div>
+
+    <!-- Contenu Utilisateurs -->
+    <div id="usersTab" class="tab-content active">
+      <div class="data-table">
+        <div class="table-header">
+          <h2>Liste des utilisateurs</h2>
+        </div>
+        <div id="usersContent" class="loading">Chargement...</div>
+      </div>
+    </div>
+
+    <!-- Contenu Profils -->
+    <div id="profilesTab" class="tab-content">
+      <div class="data-table">
+        <div class="table-header">
+          <h2>Liste des profils</h2>
+        </div>
+        <div id="profilesContent" class="loading">Chargement...</div>
+      </div>
+    </div>
+
+    <!-- Contenu Matches -->
+    <div id="matchesTab" class="tab-content">
+      <div class="data-table">
+        <div class="table-header">
+          <h2>Liste des matches</h2>
+        </div>
+        <div id="matchesContent" class="loading">Chargement...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000';
+    let token = localStorage.getItem('admin_token');
+    let currentUser = null;
+
+    // Initialisation
+    if (token) {
+      loadDashboard();
+    }
+
+    // Connexion
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch(`${API_URL}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usernameOrEmail: email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success && data.user.role === 'admin') {
+          token = data.token;
+          currentUser = data.user;
+          localStorage.setItem('admin_token', token);
+          loadDashboard();
+        } else {
+          showError('Accès refusé - Admin uniquement');
+        }
+      } catch (error) {
+        showError('Erreur de connexion');
+      }
+    });
+
+    function showError(message) {
+      const errorDiv = document.getElementById('loginError');
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+    }
+
+    async function loadDashboard() {
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('dashboardPage').classList.add('active');
+      
+      if (currentUser) {
+        document.getElementById('adminName').textContent = currentUser.username;
+      }
+
+      await Promise.all([
+        loadStats(),
+        loadUsers(),
+        loadProfiles(),
+        loadMatches()
+      ]);
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API_URL}/admin/stats`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const stats = await res.json();
+
+        document.getElementById('statUsers').textContent = stats.totalUsers || 0;
+        document.getElementById('statClients').textContent = stats.totalClients || 0;
+        document.getElementById('statEntreprises').textContent = stats.totalEntreprises || 0;
+        document.getElementById('statProfiles').textContent = stats.totalProfiles || 0;
+        document.getElementById('statMatches').textContent = stats.totalMatches || 0;
+      } catch (error) {
+        console.error('Erreur chargement stats:', error);
+      }
+    }
+
+    async function loadUsers() {
+      try {
+        const res = await fetch(`${API_URL}/admin/users`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const users = await res.json();
+
+        const html = `
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Genre</th>
+                <th>Âge</th>
+                <th>Créé le</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${users.map(u => `
+                <tr>
+                  <td>${u.id}</td>
+                  <td>${u.username}</td>
+                  <td>${u.email}</td>
+                  <td><span class="badge badge-${u.role}">${u.role}</span></td>
+                  <td>${u.gender || '-'}</td>
+                  <td>${u.age || '-'}</td>
+                  <td>${new Date(u.created_at).toLocaleDateString()}</td>
+                  <td>
+                    ${u.role !== 'admin' ? `<button class="delete-btn" onclick="deleteUser(${u.id})">Supprimer</button>` : '-'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        document.getElementById('usersContent').innerHTML = html;
+      } catch (error) {
+        document.getElementById('usersContent').innerHTML = '<div class="empty-state"><div class="icon">❌</div><p>Erreur de chargement</p></div>';
+      }
+    }
+
+    async function loadProfiles() {
+      try {
+        const res = await fetch(`${API_URL}/admin/profiles`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const profiles = await res.json();
+
+        if (profiles.length === 0) {
+          document.getElementById('profilesContent').innerHTML = '<div class="empty-state"><div class="icon">📝</div><p>Aucun profil</p></div>';
+          return;
+        }
+
+        const html = `
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nom complet</th>
+                <th>Username</th>
+                <th>Téléphone</th>
+                <th>Localisation</th>
+                <th>Compétences</th>
+                <th>Créé le</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${profiles.map(p => `
+                <tr>
+                  <td>${p.id}</td>
+                  <td>${p.full_name || '-'}</td>
+                  <td>${p.username}</td>
+                  <td>${p.phone || '-'}</td>
+                  <td>${p.location || '-'}</td>
+                  <td>${p.skills ? p.skills.substring(0, 50) + '...' : '-'}</td>
+                  <td>${new Date(p.created_at).toLocaleDateString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        document.getElementById('profilesContent').innerHTML = html;
+      } catch (error) {
+        document.getElementById('profilesContent').innerHTML = '<div class="empty-state"><div class="icon">❌</div><p>Erreur de chargement</p></div>';
+      }
+    }
+
+    async function loadMatches() {
+      try {
+        const res = await fetch(`${API_URL}/admin/matches`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const matches = await res.json();
+
+        if (matches.length === 0) {
+          document.getElementById('matchesContent').innerHTML = '<div class="empty-state"><div class="icon">❤️</div><p>Aucun match</p></div>';
+          return;
+        }
+
+        const html = `
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Entreprise</th>
+                <th>Client</th>
+                <th>Statut</th>
+                <th>Créé le</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matches.map(m => `
+                <tr>
+                  <td>${m.id}</td>
+                  <td>${m.entreprise_username} (${m.entreprise_email})</td>
+                  <td>${m.client_name || m.client_username} (${m.client_email})</td>
+                  <td><span class="badge badge-${m.status}">${m.status}</span></td>
+                  <td>${new Date(m.created_at).toLocaleDateString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        document.getElementById('matchesContent').innerHTML = html;
+      } catch (error) {
+        document.getElementById('matchesContent').innerHTML = '<div class="empty-state"><div class="icon">❌</div><p>Erreur de chargement</p></div>';
+      }
+    }
+
+    async function deleteUser(userId) {
+      if (!confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) return;
+
+      try {
+        const res = await fetch(`${API_URL}/admin/users/${userId}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (res.ok) {
+          alert('Utilisateur supprimé');
+          loadUsers();
+          loadStats();
+        }
+      } catch (error) {
+        alert('Erreur lors de la suppression');
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      event.target.classList.add('active');
+      document.getElementById(tab + 'Tab').classList.add('active');
+    }
+
+    function logout() {
+      localStorage.removeItem('admin_token');
+      location.reload();
+    }
+  </script>
+
+</body>
+</html>

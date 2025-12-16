@@ -1,0 +1,397 @@
+import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  RefreshControl,
+  Alert,
+} from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import database from '../services/database';
+
+export default function MatchesScreen() {
+  const [currentUser, setCurrentUser] = useState(null);
+  const [profiles, setProfiles] = useState([]);
+  const [myMatches, setMyMatches] = useState([]);
+  const [refreshing, setRefreshing] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      const userStr = await AsyncStorage.getItem('timpro_user');
+      if (userStr) {
+        const user = JSON.parse(userStr);
+        setCurrentUser(user);
+
+        if (user.role === 'entreprise') {
+          // Si c'est une entreprise, afficher tous les profils clients
+          const clientProfiles = await database.getProfilesByRole('client');
+          setProfiles(clientProfiles);
+
+          // Charger les matches existants
+          const matches = await database.getMatchesByEntreprise(user.id);
+          setMyMatches(matches);
+        } else if (user.role === 'client') {
+          // Si c'est un client, afficher ses matches avec les entreprises
+          const matches = await database.getMatchesByClient(user.id);
+          setMyMatches(matches);
+        }
+      }
+    } catch (error) {
+      console.error('Erreur chargement données:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await loadData();
+    setRefreshing(false);
+  };
+
+  const handleMatch = async (clientProfile) => {
+    try {
+      const result = await database.createMatch(currentUser.id, clientProfile.userId);
+      
+      if (result.success) {
+        Alert.alert(
+          'Match créé !',
+          `Vous avez matché avec ${clientProfile.fullName || clientProfile.username}`,
+          [{ text: 'OK' }]
+        );
+        // Recharger les données
+        await loadData();
+      }
+    } catch (error) {
+      console.error('Erreur création match:', error);
+      Alert.alert('Erreur', 'Impossible de créer le match');
+    }
+  };
+
+  const isAlreadyMatched = (clientId) => {
+    return myMatches.some(m => m.clientId === clientId);
+  };
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.centerContainer}>
+          <Text style={styles.emptyText}>Chargement...</Text>
+        </View>
+      </View>
+    );
+  }
+
+  // Interface pour les ENTREPRISES
+  if (currentUser?.role === 'entreprise') {
+    return (
+      <ScrollView
+        style={styles.container}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
+        <View style={styles.content}>
+          <Text style={styles.sectionTitle}>Profils disponibles ({profiles.length})</Text>
+
+          {profiles.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyEmoji}>👥</Text>
+              <Text style={styles.emptyText}>Aucun profil disponible</Text>
+              <Text style={styles.emptySubtext}>
+                Les clients qui complètent leur profil apparaîtront ici
+              </Text>
+            </View>
+          ) : (
+            profiles.map((profile) => {
+              const matched = isAlreadyMatched(profile.userId);
+              return (
+                <View key={profile.id} style={styles.card}>
+                  <View style={styles.cardHeader}>
+                    <View style={styles.avatar}>
+                      <Text style={styles.avatarText}>
+                        {profile.fullName ? profile.fullName[0].toUpperCase() : profile.username[0].toUpperCase()}
+                      </Text>
+                    </View>
+                    <View style={styles.cardInfo}>
+                      <Text style={styles.cardName}>{profile.fullName || profile.username}</Text>
+                      <Text style={styles.cardLocation}>📍 {profile.location || 'Non spécifié'}</Text>
+                    </View>
+                  </View>
+
+                  {profile.bio && (
+                    <Text style={styles.cardBio}>{profile.bio}</Text>
+                  )}
+
+                  {profile.skills && (
+                    <View style={styles.cardSection}>
+                      <Text style={styles.cardSectionTitle}>🎯 Compétences</Text>
+                      <Text style={styles.cardSectionText}>{profile.skills}</Text>
+                    </View>
+                  )}
+
+                  {profile.experience && (
+                    <View style={styles.cardSection}>
+                      <Text style={styles.cardSectionTitle}>💼 Expérience</Text>
+                      <Text style={styles.cardSectionText}>{profile.experience}</Text>
+                    </View>
+                  )}
+
+                  {profile.availability && (
+                    <View style={styles.cardSection}>
+                      <Text style={styles.cardSectionTitle}>📅 Disponibilité</Text>
+                      <Text style={styles.cardSectionText}>{profile.availability}</Text>
+                    </View>
+                  )}
+
+                  <View style={styles.cardFooter}>
+                    <Text style={styles.cardContact}>📧 {profile.email}</Text>
+                    {profile.phone && (
+                      <Text style={styles.cardContact}>📞 {profile.phone}</Text>
+                    )}
+                  </View>
+
+                  <TouchableOpacity
+                    style={[styles.matchButton, matched && styles.matchButtonDisabled]}
+                    onPress={() => handleMatch(profile)}
+                    disabled={matched}
+                  >
+                    <Text style={styles.matchButtonText}>
+                      {matched ? '✓ Déjà matché' : '💚 Matcher'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              );
+            })
+          )}
+
+          {myMatches.length > 0 && (
+            <>
+              <Text style={[styles.sectionTitle, { marginTop: 32 }]}>
+                Mes Matches ({myMatches.length})
+              </Text>
+              {myMatches.map((match) => (
+                <View key={match.id} style={[styles.card, styles.matchCard]}>
+                  <Text style={styles.matchName}>
+                    ✓ {match.clientProfile?.fullName || match.clientProfile?.username || 'Profil supprimé'}
+                  </Text>
+                  <Text style={styles.matchDate}>
+                    Matché le {new Date(match.createdAt).toLocaleDateString()}
+                  </Text>
+                </View>
+              ))}
+            </>
+          )}
+        </View>
+      </ScrollView>
+    );
+  }
+
+  // Interface pour les CLIENTS
+  if (currentUser?.role === 'client') {
+    return (
+      <ScrollView
+        style={styles.container}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
+        <View style={styles.content}>
+          <Text style={styles.sectionTitle}>Mes Matches avec des entreprises</Text>
+
+          {myMatches.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyEmoji}>💼</Text>
+              <Text style={styles.emptyText}>Aucun match pour le moment</Text>
+              <Text style={styles.emptySubtext}>
+                Les entreprises qui vous matchent apparaîtront ici
+              </Text>
+            </View>
+          ) : (
+            myMatches.map((match) => (
+              <View key={match.id} style={styles.card}>
+                <Text style={styles.cardName}>
+                  {match.entrepriseProfile?.fullName || match.entrepriseProfile?.username || 'Entreprise'}
+                </Text>
+                <Text style={styles.matchDate}>
+                  Matché le {new Date(match.createdAt).toLocaleDateString()}
+                </Text>
+                <Text style={styles.matchStatus}>
+                  Statut: {match.status === 'pending' ? 'En attente' : 'Accepté'}
+                </Text>
+              </View>
+            ))
+          )}
+        </View>
+      </ScrollView>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.centerContainer}>
+        <Text style={styles.emptyText}>Connectez-vous pour voir vos matches</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f3f4f6',
+  },
+  content: {
+    padding: 16,
+    paddingBottom: 32,
+  },
+  centerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#1f2937',
+    marginBottom: 16,
+  },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  avatar: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: '#6366f1',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  avatarText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#fff',
+  },
+  cardInfo: {
+    flex: 1,
+  },
+  cardName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#1f2937',
+    marginBottom: 4,
+  },
+  cardLocation: {
+    fontSize: 14,
+    color: '#6b7280',
+  },
+  cardBio: {
+    fontSize: 15,
+    color: '#374151',
+    marginBottom: 16,
+    lineHeight: 22,
+  },
+  cardSection: {
+    marginBottom: 12,
+  },
+  cardSectionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#6366f1',
+    marginBottom: 4,
+  },
+  cardSectionText: {
+    fontSize: 14,
+    color: '#4b5563',
+    lineHeight: 20,
+  },
+  cardFooter: {
+    marginTop: 16,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#e5e7eb',
+  },
+  cardContact: {
+    fontSize: 14,
+    color: '#6b7280',
+    marginBottom: 4,
+  },
+  matchButton: {
+    backgroundColor: '#10b981',
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  matchButtonDisabled: {
+    backgroundColor: '#d1d5db',
+  },
+  matchButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  matchCard: {
+    backgroundColor: '#ecfdf5',
+    borderLeftWidth: 4,
+    borderLeftColor: '#10b981',
+  },
+  matchName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#065f46',
+    marginBottom: 4,
+  },
+  matchDate: {
+    fontSize: 14,
+    color: '#6b7280',
+  },
+  matchStatus: {
+    fontSize: 14,
+    color: '#059669',
+    marginTop: 4,
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 48,
+  },
+  emptyEmoji: {
+    fontSize: 64,
+    marginBottom: 16,
+  },
+  emptyText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#6b7280',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  emptySubtext: {
+    fontSize: 14,
+    color: '#9ca3af',
+    textAlign: 'center',
+  },
+});
